@@ -1,0 +1,9 @@
+package com.nit.Repo;
+
+import org.springframework.data.repository.CrudRepository;
+import org.springframework.data.repository.PagingAndSortingRepository;
+
+import com.nit.entity.Doctor;
+
+public interface IDoctorRepository extends JPARepositry<Doctor,Integer>
+}

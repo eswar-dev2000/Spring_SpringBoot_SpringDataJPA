@@ -1,0 +1,11 @@
+spring.application.name=BootDatajpaProj2_JPA_PL_SQL_ORACLE
+#Oracle Data
+spring.datasource.driver-class-name=oracle.jdbc.OracleDriver
+spring.datasource.url=jdbc:orale:thin:@localhost:1521:orcl
+spring.datasource.username=eswar
+spring.datasource.password=eswar
+
+
+spring.jpa.datasource.platform=org.hibernate.dialect.Oracle10gDialect
+spring.jpa.show-sql=true
+spring.jpa.hibernate.ddl-auto=update

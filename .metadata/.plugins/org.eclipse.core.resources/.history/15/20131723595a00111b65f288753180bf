@@ -1,0 +1,34 @@
+package com.nit.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.stereotype.Service;
+
+import com.nit.Repo.IDoctorRepository;
+import com.nit.entity.Doctor;
+
+@Service
+
+public class IDoctorServiceImpl implements IDoctorService {
+	@Autowired
+	private IDoctorRepository iDoctorRepo;
+
+	@Override
+	public void showDataThroughPagination(int pageSize) {
+		long count = iDoctorRepo.count();
+		long pagesCount = count / pageSize;
+		if (count % pageSize != 0) {
+			pagesCount++;
+		}
+		for (int i = 0; i < pagesCount; i++) {
+			PageRequest pageRequest = PageRequest.of(i, pageSize);
+			Page<Doctor> page = iDoctorRepo.findAll(pageRequest);
+			System.out.println("page::" + (page.getNumber() + 1) + "Records of" + page.getTotalPages());
+			page.getContent().forEach(System.out::println);
+			System.out.println("--------------------------------");
+
+		}
+	}
+
+}

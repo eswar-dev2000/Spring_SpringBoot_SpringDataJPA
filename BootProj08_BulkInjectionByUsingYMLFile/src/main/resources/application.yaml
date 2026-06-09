@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: BootProj08_BulkInjectionByUsingYMLFile
+
+# Employee Info
+org:
+  nit:
+    # simple properties
+    eno: 101
+    ename: ESWAR ADIKE
+
+    # array
+    favCol:
+      - blue
+      - green
+      - red
+
+    # list
+    nickNames:
+      - chinni
+      - munna
+      - kanna
+
+    # set
+    phoneNumbers:
+      - 99999999999
+      - 98888888888
+      - 77777777777
+
+    # map
+    iddetails:
+      aadhar: 0483904383484
+      voter: 32849373348983
+      panNo: 90w39803
+
+    # Has-A object
+    company:
+      id: 38493
+      name: HCL
+      addrs: HYD
+      size: 400

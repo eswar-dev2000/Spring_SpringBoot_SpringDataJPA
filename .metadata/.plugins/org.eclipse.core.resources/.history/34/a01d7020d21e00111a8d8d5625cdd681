@@ -1,0 +1,13 @@
+package com.nit.DoctorRepo;
+
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+
+import com.nit.entity.Doctor;
+
+public interface DoctorRepository extends JpaRepository<Doctor,Integer>{
+ @Query("from Doctor WHERE income>=?1 AND income<=?2")
+ public List<Doctor> searchDoctorByIncomeRange(double start,double end);
+}
